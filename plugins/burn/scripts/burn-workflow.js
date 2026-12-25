@@ -887,7 +887,7 @@ const LINE =
 	branch: `burn/${A.date}/line`,
 	worktree: `${A.worktreeRoot}/${REPO_NAME}-burn-${A.date}-line`,
 };
-const bisectCommand = A.gitTest ? "git test run HEAD^!" : A.testCommand;
+const bisectCommand = A.gitTest ? "git test run HEAD^..HEAD" : A.testCommand;
 const lineTest = bisectCommand
 	? `Then run \`${bisectCommand}\` on the tip once in the background and wait for it to exit. If it fails, find the first commit that breaks the line with \`git bisect start <tip> ${A.base}\` and \`git bisect run ${bisectCommand}\`, then \`git bisect reset\`. Rebuild the line without the branch that commit came from and test the tip again, until it passes or no branch is left. Give each branch you leave out the first bad commit and the failing output as its reason. Never edit a commit to make the line pass.`
 	: "There is no test command: build the line, test nothing, and return passed: null.";

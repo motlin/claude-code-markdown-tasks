@@ -661,7 +661,7 @@ test("with git-test configured the gate runs it across the branch's commits", as
 		prompt(calls, "gate:code-review-src-a"),
 		/run `git test run abc123\.\.burn\/2000-01-01\/code-review-src-a` once/,
 	);
-	assert.match(prompt(calls, "line"), /`git bisect run git test run HEAD\^!`/);
+	assert.match(prompt(calls, "line"), /`git bisect run git test run HEAD\^\.\.HEAD`/);
 });
 
 test("design questions are built once each as idea branches, deduplicated across runs and without dismissed ones", async () =>
