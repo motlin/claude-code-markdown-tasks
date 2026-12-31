@@ -7,6 +7,8 @@ description: Commit message format and git workflow rules. ALWAYS use this skill
 
 Commit with the `git:commit` skill.
 
+Do not move code and edit it in the same commit.
+
 ## Commit Message Format
 
 Every commit message is a single line: no body, no bullet list, no extra paragraphs. It:
